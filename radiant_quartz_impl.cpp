@@ -13,20 +13,6 @@ void bucket_histogram_counts() {
     (void)fullest;
 }
 
-void compute_crc32_bitwise() {
-    std::string data = "123456789";
-    unsigned int crc = 0xFFFFFFFFu;
-    for (char ch : data) {
-        crc ^= static_cast<unsigned char>(ch);
-        for (int bit = 0; bit < 8; ++bit) {
-            unsigned int mask = 0u - (crc & 1u);
-            crc = (crc >> 1) ^ (0xEDB88320u & mask);
-        }
-    }
-    unsigned int result = crc ^ 0xFFFFFFFFu;
-    (void)result;
-}
-
 void count_lattice_rectangle_boundary() {
     long long widths[3] = {4, 1, 7};
     long long heights[3] = {3, 5, 7};
